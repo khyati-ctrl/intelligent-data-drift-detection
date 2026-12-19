@@ -44,3 +44,38 @@ def profile_dataset(df, dataset_name):
 # Profile both datasets
 profile_dataset(original_df, "Original Dataset")
 profile_dataset(generated_df, "Generated Dataset")
+
+
+# Step 5: Explore unusual transaction amounts
+
+print("\n" + "=" * 50)
+print("TRANSACTION AMOUNT ANALYSIS")
+print("=" * 50)
+
+# Load generated data
+df = pd.read_csv(
+    "data/generated/generated_transactions.csv"
+)
+
+# Sort transactions from highest to lowest amount
+sorted_transactions = df.sort_values(
+    by="amount",
+    ascending=False
+)
+
+print("\nTop 10 Highest Transaction Amounts:")
+
+print(
+    sorted_transactions[
+        ["record_id", "type", "amount", "nameOrig", "nameDest"]
+    ].head(10).to_string(index=False)
+)
+
+# Sort transactions from lowest to highest amount
+print("\nTop 10 Lowest Transaction Amounts:")
+
+print(
+    df.sort_values(by="amount", ascending=True)[
+        ["record_id", "type", "amount", "nameOrig", "nameDest"]
+    ].head(10).to_string(index=False)
+)
